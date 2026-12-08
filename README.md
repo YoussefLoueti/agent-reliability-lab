@@ -5,7 +5,7 @@
 ## What this is
 
 AI agents are becoming part of real software workflows. They are made of
-prompts, tools, permissions, scripts, and memory, and they keep changing. That
+prompts, tools, permissions, scripts, etc..., and they keep changing. That
 makes it harder to trust them over time.
 
 This repository is where I explore that space: reading, experimenting, and
