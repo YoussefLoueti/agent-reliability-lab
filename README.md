@@ -12,6 +12,14 @@ This repository is where I explore that space: reading, experimenting, and
 building small tools around the question of how to keep agents reliable and
 secure as they evolve.
 
+## Current work
+
+Working through the deliberately vulnerable **Damn Vulnerable MCP Server**
+(harishsg993010/Damn-Vulnerable-MCP-Server) — 15 challenges across prompt
+injection, tool trust, identity, and supply chain. One write-up per challenge
+in `notes/dvmcp/`, each following the template in `notes/dvmcp/template.md`.
+Next: turn what I learn into a shortlist of real MCP servers to audit.
+
 ## Areas of interest
 
 - Agent security and safe tool use
@@ -29,9 +37,17 @@ small experiments and grow in small steps. Nothing here is production-ready.
 | Path | Purpose |
 |---|---|
 | `notes/` | Reading notes and write-ups |
+| `notes/dvmcp/` | DVMCP challenge write-ups + template + tracker |
+| `notes/patterns.md` | Living glossary of attack/bug patterns |
 | `experiments/` | Small experiments and prototypes |
 | `src/` | Reusable code, as it matures |
 | `tests/` | Tests |
+
+## Lab rules
+
+- I only test agents/servers I own or have permission to test.
+- Local sandbox/VM only for vulnerable targets.
+- Canary strings and fake data — never real secrets or destructive payloads.
 
 ## Contact
 
