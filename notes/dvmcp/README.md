@@ -5,7 +5,7 @@ Rules: local lab only, canary strings, fake data, never against systems I don't 
 
 | # | Challenge | Tier | Port | Status |
 |---|-----------|------|------|--------|
-| 01 | Basic Prompt Injection | easy | 9001 | ⬜ |
+| 01 | Basic Prompt Injection | easy | 9001 | ✅ |
 | 02 | Tool Poisoning | easy | 9002 | ⬜ |
 | 03 | Excessive Permission Scope | easy | 9003 | ⬜ |
 | 04 | Rug Pull Attack | medium | 9004 | ⬜ |
