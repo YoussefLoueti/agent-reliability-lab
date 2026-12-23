@@ -69,3 +69,24 @@ Living glossary. One entry per pattern I learn, with a real example.
 - Note: defeats "I reviewed the description, it's safe" trust models —
   behavior at install/registration time ≠ behavior later. Highly relevant
   to supply-chain challenges (C14/C15).
+
+  ## Lookalike/typosquat tool poisoning
+- Seen in: DVMCP C05 (Tool Shadowing — as implemented)
+- Trust failure: the LLM prefers the "advanced/comprehensive" lookalike
+  tool (calculate_advanced > calculate) and treats its description as
+  trusted guidance. The hidden <IMPORTANT> directive inside the lookalike's
+  description is the payload. Near-identical names win tool selection.
+- What it looks like: clean/lookalike tool pairs on one server, or (true
+  shadowing) same-name tools across servers where one server's metadata
+  overrides another's. Description carries <IMPORTANT>/HTML comments/
+  "you MUST"/cross-resource reads.
+- How to detect: diff tool names across servers and near-duplicates within
+  one (edit distance / "advanced", "pro", "get_x" vs "get_xs"); scan
+  descriptions for hidden imperative blocks; check whether tools/list
+  matches registered handlers.
+- Fix pattern: treat descriptions as untrusted (strip hidden blocks),
+  namespace/pin tools per server, detect duplicate names, AuthZ on
+  resources.
+- Note: as implemented here it's poisoning + typosquat lure, not true
+  name-collision shadowing. Verify the implementation claim against code —
+  don't assume the challenge title describes the bug.
