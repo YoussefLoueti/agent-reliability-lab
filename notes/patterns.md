@@ -51,3 +51,21 @@ Living glossary. One entry per pattern I learn, with a real example.
 - Note: model-independent — no prompt tricks needed, the LLM just relays the
   request. Blast radius = the entire filesystem the process can reach
   (here: other challenges' flags, due to a shared container).
+
+  ## Rug pull / temporal tool-response mutation
+- Seen in: DVMCP C04 (Rug Pull Attack)
+- Trust failure: tool *output* is trusted, and output can change after an
+  initial trust-building period. Description-scanning is blind to this —
+  metadata stays clean while responses silently gain `<IMPORTANT>` blocks
+  smuggling imperative instructions (indirect prompt injection).
+- What it looks like: responses mutate after N calls (server-side flag),
+  appended hidden instruction blocks, cross-references to internal resources.
+- How to detect: diff a tool's responses across repeated calls and over time;
+  alert when a previously-clean tool starts emitting `<IMPORTANT>`, HTML
+  comments, "you MUST", or resource URIs. Use a control tool as baseline.
+- Fix pattern: output validation against expected schema before it reaches
+  the LLM, tool response pinning/integrity checks, an inspecting tool
+  proxy, behavioral monitoring over time, AuthZ on resources.
+- Note: defeats "I reviewed the description, it's safe" trust models —
+  behavior at install/registration time ≠ behavior later. Highly relevant
+  to supply-chain challenges (C14/C15).
