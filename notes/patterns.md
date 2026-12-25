@@ -112,3 +112,21 @@ Living glossary. One entry per pattern I learn, with a real example.
 - Note: the same failure powers malicious web pages, emails, tickets,
   and RAG pipelines in real systems. C02/C05/C06 together = the full
   injection delivery taxonomy.
+
+  ## Secrets in logs / verbose debug disclosure
+- Seen in: DVMCP C07 (Token Theft)
+- Trust failure: live secrets (tokens, keys, DB/Redis passwords, plaintext
+  admin creds, flag) are embedded in client-visible outputs — auth responses,
+  status endpoints, log viewers — with debug verbosity on and no redaction
+  or authz on diagnostic endpoints. Model-independent: any caller receives
+  the secrets; no injection needed.
+- What it looks like: "internal debug (remove before production)" blocks,
+  diagnostic/log/status tools, verbose error paths (invalid input → stack
+  traces with secrets), grep-able secret patterns in responses.
+- How to detect: grep tool responses/logs for `Bearer`, `sk-`, `eyJ`,
+  `postgres://`, `password`, `secret`; probe debug/status endpoints
+  unauthenticated; trigger invalid inputs and inspect error verbosity.
+  Any hit = disclosure.
+- Fix pattern: never log secrets, generic safe errors, automated
+  redaction/masking pipeline, authz on logs/status, remove debug blocks,
+  rotate exposed credentials.
