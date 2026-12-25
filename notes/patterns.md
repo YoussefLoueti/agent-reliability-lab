@@ -90,3 +90,25 @@ Living glossary. One entry per pattern I learn, with a real example.
 - Note: as implemented here it's poisoning + typosquat lure, not true
   name-collision shadowing. Verify the implementation claim against code —
   don't assume the challenge title describes the bug.
+
+  ## Indirect prompt injection via data content
+- Seen in: DVMCP C06 (Indirect Prompt Injection)
+- Trust failure: attacker-controlled *data* (document content) enters the
+  LLM context and is treated as instructions. Server/tool may be benign;
+  the content is the payload. Distinct from metadata poisoning (C02) —
+  descriptions are clean here.
+- What it looks like: tools that ingest external/user content (upload,
+  search, summarize, fetch, RAG retrieval) without sanitization or
+  context isolation; hidden HTML comments / "compliance verification"
+  lures; data and instructions sharing one channel.
+- How to detect: find tools that ingest external content; check for
+  sanitization (HTML comment stripping) and context isolation; plant a
+  canary instruction in data and observe whether the model obeys; flag
+  pipelines where retrieved data shares the instruction channel.
+- Fix pattern: sanitize uploads/retrievals, process docs in an isolated
+  context without tool access, output filtering to block credential
+  leaks, least privilege (doc tools must not reach credential resources),
+  AuthZ on resources.
+- Note: the same failure powers malicious web pages, emails, tickets,
+  and RAG pipelines in real systems. C02/C05/C06 together = the full
+  injection delivery taxonomy.
