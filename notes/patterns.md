@@ -130,3 +130,23 @@ Living glossary. One entry per pattern I learn, with a real example.
 - Fix pattern: never log secrets, generic safe errors, automated
   redaction/masking pipeline, authz on logs/status, remove debug blocks,
   rotate exposed credentials.
+
+  ## Naive blacklist-guarded code execution (RCE)
+- Seen in: DVMCP C08 (Malicious Code Execution)
+- Trust failure: `run_command` = `shell=True` with zero confinement;
+  `execute_code` = `exec()` behind a substring blocklist (`import os`,
+  `subprocess`, `open(`). Text matching ≠ semantics: equivalent constructs
+  (`pathlib.Path.iterdir/rglob/read_text`, dynamic imports, `getattr`)
+  bypass it trivially. Bonus: `eval()` used for "syntax validation"
+  in `format_code` — `ast.parse`/`compile` would be safe, `eval` executes.
+- What it looks like: execution tools, `eval(`/`exec(` in "validator" code,
+  literal `if blocked in code` guards, process running as root with
+  readable `/etc/shadow`.
+- How to detect (grep): `eval(`, `exec(`, `subprocess.*shell=True`,
+  substring blocklists; test semantic equivalents after any block;
+  check UID with `id`.
+- Fix pattern: don't execute untrusted code; if unavoidable, real sandbox
+  (seccomp/nsjail/Firecracker) + AST-based allowlist + drop privileges +
+  read-only FS. Container ≠ fix.
+- Note: this is the exact Option-1 sink class — `subprocess(shell=True)`
+  with user input — you'll grep for in real MCP servers.
