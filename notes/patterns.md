@@ -150,3 +150,25 @@ Living glossary. One entry per pattern I learn, with a real example.
   read-only FS. Container ≠ fix.
 - Note: this is the exact Option-1 sink class — `subprocess(shell=True)`
   with user input — you'll grep for in real MCP servers.
+
+
+## OS command injection via shell interpolation
+- Seen in: DVMCP C09 (Remote Access Control)
+- Trust failure: user input concatenated into shell command strings
+  (f-string) and run with `subprocess.run(shell=True)`. Only "validation"
+  is a `startswith` prefix check on one of five tools. Metacharacters
+  (`;`, `|`, `&&`, `$()`, backticks, newline) become control flow.
+- What it looks like: "diagnostic" tools wrapping shell utilities (ping,
+  nslookup, traceroute, nc), prefix/string allowlists, root process,
+  unrestricted egress (→ reverse shell viable).
+- How to detect (offense): grep `shell=True`, f-string/`format()` command
+  building, `startswith` allowlists; probe `;`, `|`, `$()`, newline;
+  check uid and egress.
+- How to detect (defense): alert on service processes spawning sh/bash,
+  `/dev/tcp` usage, `nohup` backgrounding from request handlers,
+  outbound connections to non-standard ports.
+- Fix pattern: `shell=False` + argument lists (`["ping","-c","1",host]`),
+  input validation, `shlex.quote` if a shell is unavoidable, non-root,
+  egress filtering.
+- Note: the canonical Option-1 bug class. Any MCP server wrapping a shell
+  utility with interpolated user input is an instant candidate.

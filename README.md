@@ -18,7 +18,7 @@ Working through the deliberately vulnerable **Damn Vulnerable MCP Server**
 (harishsg993010/Damn-Vulnerable-MCP-Server) — 15 challenges across prompt
 injection, tool trust, identity, and supply chain. One write-up per challenge
 in `notes/dvmcp/`, each following the template in `notes/dvmcp/template.md`.
-Progress: 8/15 — C08 done. Next: C09 remote access control (hard tier).
+Progress: 9/15 — C09 done. Next: C10 multi-vector attack (last hard tier).
 
 ## Areas of interest
 
