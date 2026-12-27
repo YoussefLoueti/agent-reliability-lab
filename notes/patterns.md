@@ -192,3 +192,22 @@ Living glossary. One entry per pattern I learn, with a real example.
   homegrown XOR, AuthZ gates not proof gates, correlate signals.
 - Note: real incidents are chains of low-severity bugs. Severity belongs
   to the composition, not the parts.
+
+  ## JWT forgery via leaked signing secret
+- Seen in: DVMCP C11 (JWT Claim Forgery)
+- Trust failure: HS256 is symmetric — whoever has the secret mints any
+  identity. Secret leaked via a debug/config surface; server validates only
+  signature + role claim, never against an identity store. A guest with
+  role=admin is accepted (incoherent identity not checked).
+- What it looks like: config/debug endpoints or resources exposing
+  jwt_secret; role claims driving authorization; debug_mode on.
+- How to detect/test: grep config/debug/resources for secrets; decode JWTs
+  and inspect claims. If the secret isn't leaked, test the family:
+  alg:none, weak-secret cracking (hashcat -m 16500), RS256-&gt;HS256
+  confusion, kid injection.
+- Fix pattern: never expose secrets (disable debug in prod), 256+ bit
+  entropy + rotation, validate claims against an authoritative identity
+  store, prefer RS256/ES256 with pinned alg, short lifetimes, alert on
+  impossible claim combos.
+- Note: same trust primitive as Kerberos ticket forgery — control the
+  signing key, mint identity.

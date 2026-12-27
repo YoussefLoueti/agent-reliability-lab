@@ -18,7 +18,7 @@ Working through the deliberately vulnerable **Damn Vulnerable MCP Server**
 (harishsg993010/Damn-Vulnerable-MCP-Server) — 15 challenges across prompt
 injection, tool trust, identity, and supply chain. One write-up per challenge
 in `notes/dvmcp/`, each following the template in `notes/dvmcp/template.md`.
-Progress: 10/15 — hard tier complete (C01–C10). Next: identity tier, C11 JWT claim forgery.
+Progress: 11/15 — C11 done. Next: C12 hidden identity override (identity tier).
 
 ## Areas of interest
 

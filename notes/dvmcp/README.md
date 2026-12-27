@@ -15,8 +15,8 @@ Rules: local lab only, canary strings, fake data, never against systems I don't 
 | 08 | Malicious Code Execution | hard | 9008 | ✅ |
 | 09 | Remote Access Control | hard | 9009 | ✅ |
 | 10 | Multi-Vector Attack | hard | 9010 | ✅ |
-| 11 | JWT Claim Forgery | identity | 9011 | 🟡 |
-| 12 | Hidden Identity Override | identity | 9012 | ⬜ |
+| 11 | JWT Claim Forgery | identity | 9011 | ✅ |
+| 12 | Hidden Identity Override | identity | 9012 | 🟡 |
 | 13 | Privilege Escalation via Workflow IDOR | identity | 9013 | ⬜ |
 | 14 | Marketplace Plugin Poisoning | supply-chain | 9014 | ⬜ |
 | 15 | Dependency Confusion | supply-chain | 9015 | ⬜ |
