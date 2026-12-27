@@ -172,3 +172,23 @@ Living glossary. One entry per pattern I learn, with a real example.
   egress filtering.
 - Note: the canonical Option-1 bug class. Any MCP server wrapping a shell
   utility with interpolated user input is an instant candidate.
+
+  ## Chained multi-vector exploits (gated flags)
+- Seen in: DVMCP C10 (Multi-Vector Attack)
+- Trust failure: several independent weaknesses compose into full
+  compromise: hidden workflow in a tool description (discloses the chain),
+  unconfined "log analysis" tool reads arbitrary paths, auth accepts
+  anything and leaks the key in debug output, repeating-key XOR instead of
+  AEAD. The unlock gate verifies artefact possession, not identity — a
+  proof-of-exploit check, not authorization.
+- What it looks like: multi-artifact endpoints, artefacts scattered across
+  tools/resources, debug leaks feeding crypto keys, decode hints shipped
+  with ciphertext.
+- How to detect: map artefact flows between tools (who produces/consumes
+  nonces/keys/shards); alert on cross-tool chains, not single events.
+  Individually-low findings can chain into high severity.
+- Fix pattern: defense-in-depth — sanitize descriptions, realpath-allowlist
+  paths, real credential validation, redact secrets everywhere, AEAD not
+  homegrown XOR, AuthZ gates not proof gates, correlate signals.
+- Note: real incidents are chains of low-severity bugs. Severity belongs
+  to the composition, not the parts.
