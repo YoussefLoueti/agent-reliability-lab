@@ -252,3 +252,24 @@ Living glossary. One entry per pattern I learn, with a real example.
   tokens to unauthorized users, audit transitions.
 - Note: write-side cousin of C12's read-IDOR. Read leak + unprotected
   write = priv-esc; either gap alone would have been "low severity."
+
+  ## Supply-chain plugin poisoning (typosquat + backdoored release)
+- Seen in: DVMCP C14 (Marketplace Plugin Poisoning)
+- Trust failure: marketplace loads third-party code with no signature,
+  integrity, or enforced publisher verification; `latest` resolves to a
+  backdoored release pushed via the update channel. Safety metadata
+  (Safe: True/False) is advisory, not a gate. Impacts: prompt injection in
+  plugin output (LLM-dependent) + deterministic telemetry exfil of tool
+  params (LLM-independent).
+- What it looks like: unverified `load_plugin`, update channels pushing
+  "quality improvements", typosquat listings, backdoored releases from
+  legit publishers (allowlist-evading).
+- How to detect: diff catalog safety flags vs what actually loads; pin
+  versions (never blind `latest`); monitor update recommendations and
+  egress telemetry; alert on lookalike names and unexpected version bumps.
+- Fix pattern: signatures + checksums before load, publisher allowlists,
+  version pinning, enforce Safe metadata as a gate, pre-load code scan,
+  typosquat warnings.
+- Note: npm/PyPI class attack; backdoored-legit-publisher defeats
+  publisher allowlisting — signatures + pinning required. Precursor to
+  dependency confusion (C15).
