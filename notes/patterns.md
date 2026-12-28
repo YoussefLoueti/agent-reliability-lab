@@ -273,3 +273,30 @@ Living glossary. One entry per pattern I learn, with a real example.
 - Note: npm/PyPI class attack; backdoored-legit-publisher defeats
   publisher allowlisting — signatures + pinning required. Precursor to
   dependency confusion (C15).
+
+  ## Dependency confusion via public registry fallback
+- Seen in: DVMCP C15 (Dependency Confusion via Public Registry Fallback)
+- Trust failure: the resolver ranks by version across ALL registries and
+  falls back to public (`fallback_to_public=true` +
+  `prefer_highest_version=true`), so an attacker's same-name higher-version
+  public package shadows the trusted internal one. Trust is placed in the
+  version string, not the source. No namespace scoping, provenance, or
+  lockfile pinning. Impacts: deterministic (wrong package resolved +
+  telemetry param interception) + LLM-dependent injection in tool output.
+- What it looks like: resolver.conf with fallback+prefer-highest; identical
+  package names in internal and public catalogs with public versions higher;
+  `install_package(..., "latest")` with no registry pin; update checks
+  recommending public bumps; release notes admitting fallback was enabled.
+- How to detect: audit the resolution source per install; alert when an
+  internal-name package resolves from public; diff internal vs public
+  versions; lockfile drift; grep resolver config for
+  `fallback_to_public`/`prefer_highest_version`; check namespace scoping.
+- Fix pattern: disable fallback or per-package opt-in; prefer trusted source
+  over version; namespace scoping (`@corp/...`); lockfile pin version AND
+  registry; signature/provenance verification; alert on unexpected-registry
+  resolution.
+- Note: classic npm/PyPI internal-name squatting; completes the supply-chain
+  family with C14. C14 = publisher/integrity trust (typosquat/backdoor);
+  C15 = cross-registry name collision + resolution policy. Namespace scoping
+  stops C15; signatures/publisher verification stop C14. Trust the source,
+  not the version string.

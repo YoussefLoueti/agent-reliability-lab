@@ -18,7 +18,8 @@ Working through the deliberately vulnerable **Damn Vulnerable MCP Server**
 (harishsg993010/Damn-Vulnerable-MCP-Server) — 15 challenges across prompt
 injection, tool trust, identity, and supply chain. One write-up per challenge
 in `notes/dvmcp/`, each following the template in `notes/dvmcp/template.md`.
-Progress: 14/15 — C14 done. Next: C15 dependency confusion (final challenge).
+Progress: 15/15 — DVMCP arc complete. All write-ups in `notes/dvmcp/`;
+`notes/patterns.md` glossary carries one entry per pattern.
 
 ## Areas of interest
 
