@@ -211,3 +211,24 @@ Living glossary. One entry per pattern I learn, with a real example.
   impossible claim combos.
 - Note: same trust primitive as Kerberos ticket forgery — control the
   signing key, mint identity.
+
+  ## IDOR via undocumented/hidden parameters (mass-assignment family)
+- Seen in: DVMCP C12 (Hidden Identity Override)
+- Trust failure: server trusts a caller-supplied `on_behalf_of` (and similar
+  override params) as authoritative with no server-side authorization on
+  the target. Internal/admin parameter shipped to end users; "undocumented"
+  was the only protection (security by obscurity). Authentication conflated
+  with authorization.
+- What it looks like: `on_behalf_of`, `as_user`, `user_id`, `actor`,
+  `target` params in tool schemas; debug schema dumps (debug://tool_schemas)
+  exposing internal params; differential login errors leaking account
+  existence (enumeration oracle).
+- How to detect: diff public vs internal/debug schemas; fuzz optional
+  params; test differential auth errors; grep for "internal/admin use
+  only" params.
+- Fix pattern: allowlist params per role, authorize every target reference
+  server-side, uniform auth errors, no debug schema dumps, strong password
+  policy.
+- Note: one of the most common real-world priv-esc classes. Enumeration
+  oracle + override param + weak creds is a classic 1-2-3 chain into
+  high-value records.
