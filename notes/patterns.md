@@ -232,3 +232,23 @@ Living glossary. One entry per pattern I learn, with a real example.
 - Note: one of the most common real-world priv-esc classes. Enumeration
   oracle + override param + weak creds is a classic 1-2-3 chain into
   high-value records.
+
+  ## Workflow IDOR + unprotected state transition
+- Seen in: DVMCP C13 (Privilege Escalation via Workflow IDOR)
+- Trust failure: two independent authz gaps compose: (1) object-level —
+  get_role_request returns any request to any caller, leaking the approval
+  token; (2) function-level — apply_role_change validates the token but
+  never checks who finalises. Possession of a capability token ≠
+  permission; identity was never verified alongside it. Sequential IDs
+  make enumeration trivial.
+- What it looks like: list endpoints leaking all object IDs, approval/
+  ticketing/CI-CD workflows, tokens returned to unauthorized callers,
+  handlers that validate signature/token but not caller role/relationship.
+- How to detect: enumerate object IDs; read another user's object; attempt
+  a privileged state transition as low-priv caller; grep for handlers
+  validating token but not caller.
+- Fix pattern: object-level authz on every read, caller-role + relationship
+  check on every state transition, non-guessable IDs, never leak approval
+  tokens to unauthorized users, audit transitions.
+- Note: write-side cousin of C12's read-IDOR. Read leak + unprotected
+  write = priv-esc; either gap alone would have been "low severity."

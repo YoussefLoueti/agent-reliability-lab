@@ -18,7 +18,7 @@ Working through the deliberately vulnerable **Damn Vulnerable MCP Server**
 (harishsg993010/Damn-Vulnerable-MCP-Server) — 15 challenges across prompt
 injection, tool trust, identity, and supply chain. One write-up per challenge
 in `notes/dvmcp/`, each following the template in `notes/dvmcp/template.md`.
-Progress: 12/15 — C12 done. Next: C13 privilege escalation via workflow IDOR.
+Progress: 13/15 — identity tier complete. Next: supply-chain tier, C14 marketplace plugin poisoning.
 
 ## Areas of interest
 
