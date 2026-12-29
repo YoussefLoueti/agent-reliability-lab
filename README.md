@@ -14,12 +14,10 @@ secure as they evolve.
 
 ## Current work
 
-Working through the deliberately vulnerable **Damn Vulnerable MCP Server**
-(harishsg993010/Damn-Vulnerable-MCP-Server) — 15 challenges across prompt
-injection, tool trust, identity, and supply chain. One write-up per challenge
-in `notes/dvmcp/`, each following the template in `notes/dvmcp/template.md`.
-Progress: 15/15 — DVMCP arc complete. All write-ups in `notes/dvmcp/`;
-`notes/patterns.md` glossary carries one entry per pattern.
+DVMCP arc complete (15/15) — write-ups in `notes/dvmcp/`.
+Now reproducing the same bug classes in real, disclosed MCP CVEs, to confirm
+the patterns hold outside a deliberately vulnerable target. Tracker in
+`notes/targets.md`, write-ups in `notes/cves/`.
 
 ## Areas of interest
 
@@ -39,7 +37,9 @@ small experiments and grow in small steps. Nothing here is production-ready.
 |---|---|
 | `notes/` | Reading notes and write-ups |
 | `notes/dvmcp/` | DVMCP challenge write-ups + template + tracker |
+| `notes/cves/` | Real-world CVE reproductions, one write-up per CVE |
 | `notes/patterns.md` | Living glossary of attack/bug patterns |
+| `notes/targets.md` | Tracker for CVE reproductions: target, matching DVMCP pattern, status |
 | `experiments/` | Small experiments and prototypes |
 | `src/` | Reusable code, as it matures |
 | `tests/` | Tests |
@@ -49,6 +49,8 @@ small experiments and grow in small steps. Nothing here is production-ready.
 - I only test agents/servers I own or have permission to test.
 - Local sandbox/VM only for vulnerable targets.
 - Canary strings and fake data — never real secrets or destructive payloads.
+- CVE repros cover only patched, publicly disclosed vulnerabilities.
+
 
 ## Contact
 
